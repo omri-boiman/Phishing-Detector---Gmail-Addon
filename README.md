@@ -313,9 +313,3 @@ The current signal set covers URLs, files, sender identity, and domain age. Seve
 - **Certificate Transparency logs** — newly issued TLS certificates for lookalike domains (e.g. `paypa1-secure.com`) appear in CT logs before they are used in campaigns; subscribing to CT feeds could enable proactive blocking
 - **Threat intelligence feeds** — commercial feeds (Recorded Future, GreyNoise) and free feeds (abuse.ch URLhaus, Feodo Tracker) provide real-time indicators of compromise that complement retroactive VT scanning
 
-### Performance
-
-- **GPU inference** — moving DistilBERT to a GPU (even a small cloud T4) reduces inference time from ~150ms to ~10ms, making the total request latency dominated by the external API calls rather than the model
-- **Model quantization** — applying INT8 or FP16 quantization via `optimum` reduces model size by ~4x and speeds up CPU inference by ~2x with minimal accuracy loss; no GPU required
-- **Response caching** — identical email bodies (forwarded chains, newsletters) produce identical model scores; caching on a hash of the sanitized input would eliminate redundant inference entirely
-- **Persistent tunnel** — deploying the backend to a fixed URL (Railway, Render, or EC2) removes the ngrok rotation problem and opens the door to a persistent connection pool instead of a cold-start HTTP round-trip per request
